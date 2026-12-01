@@ -35,6 +35,10 @@ public class SceneLoadManager : SceneLoadStats
             levelRandom = Random.Range(1, 4);
             LastLevelLogic();
         }
+        if (SceneLoadStats.Instance != null)
+        {
+            SceneLoadStats.Instance.AdvanceLevel();
+        }
         Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadScene(levelRandom);
     }

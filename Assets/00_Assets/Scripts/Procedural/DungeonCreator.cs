@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Serialization;
+using Unity.AI.Navigation;
 
 public class DungeonCreator : MonoBehaviour
 {
@@ -10,7 +12,22 @@ public class DungeonCreator : MonoBehaviour
     public int roomWidthMin, roomLengthMin;
     public int maxIterations;
     public int corridorWidth;
-    public Material material;
+    [Header("Enemies")]
+    public List<GameObject> enemyPrefabs = new List<GameObject>();
+    [Min(0)]
+    public int numberOfEnemies = 5;
+    [Min(0)]
+    public int enemiesPerLevel = 2;
+    [Min(0)]
+    public int enemiesMargin = 2;
+    [Min(1)]
+    public int patrolPointsPerEnemy = 3;
+    public NavMeshSurface navMeshSurface;
+    [FormerlySerializedAs("material")]
+    public Material floorMaterial;
+    public Material ceilingMaterial;
+    [Min(0.1f)]
+    public float ceilingHeight = 3f;
     [Range(0.0f, 0.3f)]
     public float roomBottomCornerModifier;
     [Range(0.7f, 1.0f)]
@@ -19,6 +36,12 @@ public class DungeonCreator : MonoBehaviour
     public int roomOffset;
     [FormerlySerializedAs("wallHorizontal")]
     public GameObject wallPrefab;
+    public GameObject columnPrefab;
+    [Header("Column Offsets")]
+    public Vector2 bottomLeftColumnOffset = new Vector2(0.5f, 0.5f);
+    public Vector2 bottomRightColumnOffset = new Vector2(-0.5f, 0.5f);
+    public Vector2 topLeftColumnOffset = new Vector2(0.5f, -0.5f);
+    public Vector2 topRightColumnOffset = new Vector2(-0.5f, -0.5f);
     [Header("Elevators")]
     public GameObject ascensorInicial;
     public GameObject ascensorSalida;
@@ -34,6 +57,11 @@ public class DungeonCreator : MonoBehaviour
     List<Vector3Int> possibleWallHorizontalPosition;
     List<Vector3Int> possibleWallVerticalPosition;
     List<RectInt> roomAreas;
+    HashSet<Vector2Int> columnPositions;
+    Transform ceilingParent;
+    Transform columnParent;
+    Transform patrolPointParent;
+    Transform dungeonObjectsParent;
     // Start is called before the first frame update
     void Start()
     {
@@ -58,6 +86,16 @@ public class DungeonCreator : MonoBehaviour
         possibleWallHorizontalPosition = new List<Vector3Int>();
         possibleWallVerticalPosition = new List<Vector3Int>();
         roomAreas = new List<RectInt>();
+        columnPositions = new HashSet<Vector2Int>();
+
+        GameObject ceilingParentObject = new GameObject("CeilingParent");
+        ceilingParentObject.transform.parent = transform;
+        ceilingParent = ceilingParentObject.transform;
+
+        GameObject columnParentObject = new GameObject("ColumnParent");
+        columnParentObject.transform.parent = transform;
+        columnParent = columnParentObject.transform;
+
         for (int i = 0; i < listOfRooms.Count; i++)
         {
             if (listOfRooms[i] is RoomNode)
@@ -67,16 +105,19 @@ public class DungeonCreator : MonoBehaviour
                     listOfRooms[i].TopRightAreaCorner - listOfRooms[i].BottomLeftAreaCorner));
             }
 
-            CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner);
+            CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner,
+                listOfRooms[i] is CorridorNode);
         }
         CreateWalls(wallParent);
         CreateDungeonObjects();
+        BakeNavMeshAndCreateEnemies();
     }
 
     private void CreateDungeonObjects()
     {
         GameObject objectParent = new GameObject("DungeonObjects");
         objectParent.transform.parent = transform;
+        dungeonObjectsParent = objectParent.transform;
 
         if (roomAreas.Count == 0)
         {
@@ -93,6 +134,175 @@ public class DungeonCreator : MonoBehaviour
         CreateProps(objectParent.transform, occupiedPositions, initialRoom, exitRoom);
 
         PlacePlayerAtInitialElevator(objectParent.transform);
+    }
+
+    private void BakeNavMeshAndCreateEnemies()
+    {
+        if (navMeshSurface == null)
+        {
+            navMeshSurface = GetComponent<NavMeshSurface>();
+            if (navMeshSurface == null)
+            {
+                navMeshSurface = gameObject.AddComponent<NavMeshSurface>();
+                navMeshSurface.collectObjects = CollectObjects.Children;
+            }
+        }
+
+        if (navMeshSurface.transform == transform)
+        {
+            navMeshSurface.collectObjects = CollectObjects.Children;
+        }
+        else
+        {
+            navMeshSurface.collectObjects = CollectObjects.All;
+        }
+
+        navMeshSurface.layerMask = ~0;
+        navMeshSurface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+
+        List<MeshCollider> disabledMeshColliders = DisableDungeonObjectMeshColliders();
+        navMeshSurface.BuildNavMesh();
+        RestoreMeshColliders(disabledMeshColliders);
+        CreateEnemies();
+    }
+
+    private List<MeshCollider> DisableDungeonObjectMeshColliders()
+    {
+        List<MeshCollider> disabledMeshColliders = new List<MeshCollider>();
+        if (dungeonObjectsParent == null)
+        {
+            return disabledMeshColliders;
+        }
+
+        foreach (MeshCollider meshCollider in dungeonObjectsParent.GetComponentsInChildren<MeshCollider>(true))
+        {
+            if (!meshCollider.enabled)
+            {
+                continue;
+            }
+
+            meshCollider.enabled = false;
+            disabledMeshColliders.Add(meshCollider);
+        }
+
+        return disabledMeshColliders;
+    }
+
+    private void RestoreMeshColliders(List<MeshCollider> meshColliders)
+    {
+        foreach (MeshCollider meshCollider in meshColliders)
+        {
+            if (meshCollider != null)
+            {
+                meshCollider.enabled = true;
+            }
+        }
+    }
+
+    private void CreateEnemies()
+    {
+        if (enemyPrefabs == null || enemyPrefabs.Count == 0 || numberOfEnemies <= 0 || roomAreas.Count <= 2)
+        {
+            return;
+        }
+
+        List<GameObject> validPrefabs = enemyPrefabs.FindAll(prefab => prefab != null);
+        if (validPrefabs.Count == 0)
+        {
+            Debug.LogWarning("No se han asignado prefabs de enemigos en DungeonCreator.");
+            return;
+        }
+
+        GameObject selectedPrefab = validPrefabs[UnityEngine.Random.Range(0, validPrefabs.Count)];
+        GameObject enemyParent = new GameObject("Enemies");
+        enemyParent.transform.parent = transform;
+        GameObject patrolPointParentObject = new GameObject("PatrolPoints");
+        patrolPointParentObject.transform.parent = transform;
+        patrolPointParent = patrolPointParentObject.transform;
+
+        int currentLevel = SceneLoadStats.Instance != null ? SceneLoadStats.Instance.currentLevel : 0;
+        int enemiesToCreate = numberOfEnemies + currentLevel * enemiesPerLevel;
+        HashSet<Vector2Int> occupiedPositions = new HashSet<Vector2Int>();
+        int createdEnemies = 0;
+        int attempts = 0;
+        int maxAttempts = enemiesToCreate * 30;
+
+        while (createdEnemies < enemiesToCreate && attempts < maxAttempts)
+        {
+            attempts++;
+            RectInt room = roomAreas[UnityEngine.Random.Range(1, roomAreas.Count - 1)];
+            int minX = room.xMin + enemiesMargin;
+            int maxX = room.xMax - enemiesMargin;
+            int minZ = room.yMin + enemiesMargin;
+            int maxZ = room.yMax - enemiesMargin;
+
+            if (minX >= maxX || minZ >= maxZ)
+            {
+                continue;
+            }
+
+            Vector3 candidate = new Vector3(
+                UnityEngine.Random.Range(minX, maxX),
+                0f,
+                UnityEngine.Random.Range(minZ, maxZ));
+
+            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            {
+                continue;
+            }
+
+            Vector2Int occupiedPosition = Vector2Int.RoundToInt(new Vector2(hit.position.x, hit.position.z));
+            if (!occupiedPositions.Add(occupiedPosition))
+            {
+                continue;
+            }
+
+            GameObject enemy = Instantiate(selectedPrefab, hit.position,
+                selectedPrefab.transform.rotation, enemyParent.transform);
+            enemy.name = $"Enemy_{createdEnemies + 1}";
+
+            EnemyController enemyController = enemy.GetComponent<EnemyController>();
+            if (enemyController != null)
+            {
+                enemyController.patrolPoints = CreatePatrolPoints(
+                    room, createdEnemies + 1, patrolPointParent);
+            }
+
+            createdEnemies++;
+        }
+    }
+
+    private Transform[] CreatePatrolPoints(RectInt room, int enemyNumber, Transform parent)
+    {
+        List<Transform> patrolPoints = new List<Transform>();
+        int minX = room.xMin + enemiesMargin;
+        int maxX = room.xMax - enemiesMargin;
+        int minZ = room.yMin + enemiesMargin;
+        int maxZ = room.yMax - enemiesMargin;
+        int attempts = 0;
+        int maxAttempts = patrolPointsPerEnemy * 20;
+
+        while (patrolPoints.Count < patrolPointsPerEnemy && attempts < maxAttempts)
+        {
+            attempts++;
+            Vector3 candidate = new Vector3(
+                UnityEngine.Random.Range(minX, maxX),
+                0f,
+                UnityEngine.Random.Range(minZ, maxZ));
+
+            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            {
+                continue;
+            }
+
+            GameObject patrolPoint = new GameObject(
+                $"Enemy_{enemyNumber}_PatrolPoint_{patrolPoints.Count + 1}");
+            patrolPoint.transform.SetParent(parent);
+            patrolPoint.transform.position = hit.position;
+            patrolPoints.Add(patrolPoint.transform);
+        }
+
+        return patrolPoints.ToArray();
     }
 
     private void CreateElevator(GameObject elevatorPrefab, RectInt room, string objectName,
@@ -230,7 +440,7 @@ public class DungeonCreator : MonoBehaviour
         wall.transform.position += targetCenter - bounds.center;
     }
 
-    private void CreateMesh(Vector2 bottomLeftCorner, Vector2 topRightCorner)
+    private void CreateMesh(Vector2 bottomLeftCorner, Vector2 topRightCorner, bool isCorridor)
     {
         Vector3 bottomLeftV = new Vector3(bottomLeftCorner.x, 0, bottomLeftCorner.y);
         Vector3 bottomRightV = new Vector3(topRightCorner.x, 0, bottomLeftCorner.y);
@@ -265,13 +475,29 @@ public class DungeonCreator : MonoBehaviour
         mesh.uv = uvs;
         mesh.triangles = triangles;
 
-        GameObject dungeonFloor = new GameObject("Mesh" + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer));
+        GameObject dungeonFloor = new GameObject("Mesh" + bottomLeftCorner,
+            typeof(MeshFilter), typeof(MeshRenderer), typeof(BoxCollider));
 
         dungeonFloor.transform.position = Vector3.zero;
         dungeonFloor.transform.localScale = Vector3.one;
         dungeonFloor.GetComponent<MeshFilter>().mesh = mesh;
-        dungeonFloor.GetComponent<MeshRenderer>().material = material;
+        BoxCollider floorCollider = dungeonFloor.GetComponent<BoxCollider>();
+        floorCollider.center = new Vector3(
+            bottomLeftCorner.x + (topRightCorner.x - bottomLeftCorner.x) * 0.5f,
+            -0.1f,
+            bottomLeftCorner.y + (topRightCorner.y - bottomLeftCorner.y) * 0.5f);
+        floorCollider.size = new Vector3(
+            topRightCorner.x - bottomLeftCorner.x,
+            0.2f,
+            topRightCorner.y - bottomLeftCorner.y);
+        dungeonFloor.GetComponent<MeshRenderer>().material = floorMaterial;
         dungeonFloor.transform.parent = transform;
+
+        CreateCeiling(bottomLeftCorner, topRightCorner);
+        if (isCorridor)
+        {
+            CreateColumns(bottomLeftCorner, topRightCorner);
+        }
 
         for (int row = (int)bottomLeftV.x; row < (int)bottomRightV.x; row++)
         {
@@ -292,6 +518,80 @@ public class DungeonCreator : MonoBehaviour
         {
             var wallPosition = new Vector3(bottomRightV.x, 0, col);
             AddWallPositionToList(wallPosition, possibleWallVerticalPosition, possibleDoorVerticalPosition);
+        }
+    }
+
+    private void CreateCeiling(Vector2 bottomLeftCorner, Vector2 topRightCorner)
+    {
+        if (ceilingMaterial == null)
+        {
+            return;
+        }
+
+        Vector3[] vertices = new Vector3[]
+        {
+            new Vector3(bottomLeftCorner.x, ceilingHeight, bottomLeftCorner.y),
+            new Vector3(bottomLeftCorner.x, ceilingHeight, topRightCorner.y),
+            new Vector3(topRightCorner.x, ceilingHeight, bottomLeftCorner.y),
+            new Vector3(topRightCorner.x, ceilingHeight, topRightCorner.y)
+        };
+
+        Mesh mesh = new Mesh();
+        mesh.vertices = vertices;
+        mesh.uv = new Vector2[]
+        {
+            new Vector2(bottomLeftCorner.x, bottomLeftCorner.y),
+            new Vector2(bottomLeftCorner.x, topRightCorner.y),
+            new Vector2(topRightCorner.x, bottomLeftCorner.y),
+            new Vector2(topRightCorner.x, topRightCorner.y)
+        };
+        mesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
+
+        GameObject ceiling = new GameObject("Ceiling" + bottomLeftCorner,
+            typeof(MeshFilter), typeof(MeshRenderer));
+        ceiling.GetComponent<MeshFilter>().mesh = mesh;
+        ceiling.GetComponent<MeshRenderer>().material = ceilingMaterial;
+        ceiling.transform.parent = ceilingParent;
+    }
+
+    private void CreateColumns(Vector2 bottomLeftCorner, Vector2 topRightCorner)
+    {
+        if (columnPrefab == null)
+        {
+            return;
+        }
+
+        Vector2Int[] cornerKeys = new Vector2Int[]
+        {
+            Vector2Int.RoundToInt(bottomLeftCorner),
+            new Vector2Int(Mathf.RoundToInt(topRightCorner.x), Mathf.RoundToInt(bottomLeftCorner.y)),
+            new Vector2Int(Mathf.RoundToInt(bottomLeftCorner.x), Mathf.RoundToInt(topRightCorner.y)),
+            Vector2Int.RoundToInt(topRightCorner)
+        };
+
+        Vector3[] columnPositionsToCreate = new Vector3[]
+        {
+            new Vector3(bottomLeftCorner.x + bottomLeftColumnOffset.x, 0f,
+                bottomLeftCorner.y + bottomLeftColumnOffset.y),
+            new Vector3(topRightCorner.x + bottomRightColumnOffset.x, 0f,
+                bottomLeftCorner.y + bottomRightColumnOffset.y),
+            new Vector3(bottomLeftCorner.x + topLeftColumnOffset.x, 0f,
+                topRightCorner.y + topLeftColumnOffset.y),
+            new Vector3(topRightCorner.x + topRightColumnOffset.x, 0f,
+                topRightCorner.y + topRightColumnOffset.y)
+        };
+
+        for (int i = 0; i < cornerKeys.Length; i++)
+        {
+            Vector2Int corner = cornerKeys[i];
+            if (!columnPositions.Add(corner))
+            {
+                continue;
+            }
+
+            GameObject column = Instantiate(columnPrefab,
+                columnPositionsToCreate[i], columnPrefab.transform.rotation, columnParent);
+            column.name = $"Column_{corner.x}_{corner.y}";
         }
     }
 

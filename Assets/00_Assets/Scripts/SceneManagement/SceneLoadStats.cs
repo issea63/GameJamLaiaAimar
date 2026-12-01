@@ -19,7 +19,13 @@ public class SceneLoadStats : Stats
     }
     #endregion
     public float finalLevelProb = .4f;
+    public int currentLevel;
     [SerializeField] float originalLevelProb = .4f;
+
+    public void AdvanceLevel()
+    {
+        currentLevel++;
+    }
 
     private void Start()
     {
@@ -45,6 +51,7 @@ public class SceneLoadStats : Stats
         Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
+            currentLevel = 0;
             ResetLevelProbChance(originalLevelProb);
             BoostCanvas.Instance.UpdateText(3, "Final Level Chance: " + finalLevelProb * 100 + "%");
         }
