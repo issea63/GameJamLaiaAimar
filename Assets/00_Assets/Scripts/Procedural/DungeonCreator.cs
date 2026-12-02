@@ -20,8 +20,10 @@ public class DungeonCreator : MonoBehaviour
     public int enemiesPerLevel = 2;
     [Min(0)]
     public int enemiesMargin = 2;
-    [Min(1)]
+    [Min(2)]
     public int patrolPointsPerEnemy = 3;
+    [Min(0.1f)]
+    public float patrolPointsMinDistance = 3f;
     public NavMeshSurface navMeshSurface;
     [FormerlySerializedAs("material")]
     public Material floorMaterial;
@@ -36,12 +38,14 @@ public class DungeonCreator : MonoBehaviour
     public int roomOffset;
     [FormerlySerializedAs("wallHorizontal")]
     public GameObject wallPrefab;
+    [Min(0.01f)]
+    public float wallScale = 0.33333f;
     public GameObject columnPrefab;
     [Header("Column Offsets")]
-    public Vector2 bottomLeftColumnOffset = new Vector2(0.5f, 0.5f);
-    public Vector2 bottomRightColumnOffset = new Vector2(-0.5f, 0.5f);
-    public Vector2 topLeftColumnOffset = new Vector2(0.5f, -0.5f);
-    public Vector2 topRightColumnOffset = new Vector2(-0.5f, -0.5f);
+    public Vector2 bottomLeftColumnOffset = new Vector2(0.05f, 0.05f);
+    public Vector2 bottomRightColumnOffset = new Vector2(0.05f, 0.05f);
+    public Vector2 topLeftColumnOffset = new Vector2(0.05f, 0f);
+    public Vector2 topRightColumnOffset = new Vector2(0.05f, 0);
     [Header("Elevators")]
     public GameObject ascensorInicial;
     public GameObject ascensorSalida;
@@ -62,7 +66,6 @@ public class DungeonCreator : MonoBehaviour
     Transform columnParent;
     Transform patrolPointParent;
     Transform dungeonObjectsParent;
-    // Start is called before the first frame update
     void Start()
     {
         CreateDungeon();
@@ -275,14 +278,16 @@ public class DungeonCreator : MonoBehaviour
     private Transform[] CreatePatrolPoints(RectInt room, int enemyNumber, Transform parent)
     {
         List<Transform> patrolPoints = new List<Transform>();
+        int targetPatrolPoints = Mathf.Max(2, patrolPointsPerEnemy);
+        float minDistanceSquared = patrolPointsMinDistance * patrolPointsMinDistance;
         int minX = room.xMin + enemiesMargin;
         int maxX = room.xMax - enemiesMargin;
         int minZ = room.yMin + enemiesMargin;
         int maxZ = room.yMax - enemiesMargin;
         int attempts = 0;
-        int maxAttempts = patrolPointsPerEnemy * 20;
+        int maxAttempts = targetPatrolPoints * 50;
 
-        while (patrolPoints.Count < patrolPointsPerEnemy && attempts < maxAttempts)
+        while (patrolPoints.Count < targetPatrolPoints && attempts < maxAttempts)
         {
             attempts++;
             Vector3 candidate = new Vector3(
@@ -295,11 +300,67 @@ public class DungeonCreator : MonoBehaviour
                 continue;
             }
 
+            bool isTooClose = false;
+            foreach (Transform existingPatrolPoint in patrolPoints)
+            {
+                if ((hit.position - existingPatrolPoint.position).sqrMagnitude < minDistanceSquared)
+                {
+                    isTooClose = true;
+                    break;
+                }
+            }
+
+            if (isTooClose)
+            {
+                continue;
+            }
+
             GameObject patrolPoint = new GameObject(
                 $"Enemy_{enemyNumber}_PatrolPoint_{patrolPoints.Count + 1}");
             patrolPoint.transform.SetParent(parent);
             patrolPoint.transform.position = hit.position;
             patrolPoints.Add(patrolPoint.transform);
+        }
+
+        if (patrolPoints.Count < 2)
+        {
+            int fallbackAttempts = 0;
+            int maxFallbackAttempts = 100;
+
+            while (patrolPoints.Count < 2 && fallbackAttempts < maxFallbackAttempts)
+            {
+                fallbackAttempts++;
+                Vector3 candidate = new Vector3(
+                    UnityEngine.Random.Range(minX, maxX),
+                    0f,
+                    UnityEngine.Random.Range(minZ, maxZ));
+
+                if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+                {
+                    continue;
+                }
+
+                bool isTooClose = false;
+                foreach (Transform existingPatrolPoint in patrolPoints)
+                {
+                    if ((hit.position - existingPatrolPoint.position).sqrMagnitude < minDistanceSquared)
+                    {
+                        isTooClose = true;
+                        break;
+                    }
+                }
+
+                if (isTooClose)
+                {
+                    continue;
+                }
+
+                GameObject patrolPoint = new GameObject(
+                    $"Enemy_{enemyNumber}_PatrolPoint_{patrolPoints.Count + 1}");
+                patrolPoint.transform.SetParent(parent);
+                patrolPoint.transform.position = hit.position;
+                patrolPoints.Add(patrolPoint.transform);
+            }
         }
 
         return patrolPoints.ToArray();
@@ -315,7 +376,7 @@ public class DungeonCreator : MonoBehaviour
         }
 
         Vector2Int position = new Vector2Int(room.x + room.width / 2, room.y + room.height / 2);
-        GameObject elevator = Instantiate(elevatorPrefab, new Vector3(position.x, 0f, position.y),
+        GameObject elevator = Instantiate(elevatorPrefab, new Vector3(position.x, 0.01f, position.y),
             elevatorPrefab.transform.rotation, parent);
         elevator.name = objectName;
         occupiedPositions.Add(position);
@@ -422,6 +483,7 @@ public class DungeonCreator : MonoBehaviour
     {
         Quaternion rotation = horizontalWall ? Quaternion.Euler(0f, -90f, 0f) : Quaternion.identity;
         GameObject wall = Instantiate(wallPrefab, wallPosition, rotation, wallParent.transform);
+        wall.transform.localScale = Vector3.one * wallScale;
         Renderer[] renderers = wall.GetComponentsInChildren<Renderer>();
         if (renderers.Length == 0)
         {
@@ -492,6 +554,7 @@ public class DungeonCreator : MonoBehaviour
             topRightCorner.y - bottomLeftCorner.y);
         dungeonFloor.GetComponent<MeshRenderer>().material = floorMaterial;
         dungeonFloor.transform.parent = transform;
+        dungeonFloor.layer = LayerMask.NameToLayer("Ground");
 
         CreateCeiling(bottomLeftCorner, topRightCorner);
         if (isCorridor)

@@ -1,5 +1,4 @@
-﻿using UnityEditor.Experimental.GraphView;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Line
 {
@@ -17,6 +16,6 @@ public class Line
 
 public enum Orientation
 {
-    Horizontal = 0,
-    Vertical = 1
+    Horizontal = -1,
+    Vertical = 4
 }

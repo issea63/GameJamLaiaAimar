@@ -9,6 +9,7 @@ public class itemRotate : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+        gameObject.transform.localPosition = new Vector3(transform.position.x, transform.position.y + 0.25f, transform.position.z);
     }
     private void LateUpdate()
     {

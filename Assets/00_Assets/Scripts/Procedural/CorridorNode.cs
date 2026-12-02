@@ -169,7 +169,11 @@ public class CorridorNode : Node
                 topStructure.BottomRightAreaCorner);
         while (x == -1 && sortedBottomStructure.Count > 1)
         {
-            sortedBottomStructure = sortedBottomStructure.Where(child => child.TopLeftAreaCorner.x != topStructure.TopLeftAreaCorner.x).ToList();
+            sortedBottomStructure = sortedBottomStructure.Where(child => child.TopLeftAreaCorner.x != bottomStructure.TopLeftAreaCorner.x).ToList();
+            if (sortedBottomStructure.Count == 0)
+            {
+                break;
+            }
             bottomStructure = sortedBottomStructure[0];
             x = GetValidXForNeighbourUpDown(
                 bottomStructure.TopLeftAreaCorner,

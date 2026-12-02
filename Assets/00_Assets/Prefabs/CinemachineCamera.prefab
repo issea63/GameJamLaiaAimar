@@ -95,7 +95,7 @@ MonoBehaviour:
   ShoulderOffset: {x: 0.5, y: -0.4, z: 0}
   VerticalArmLength: 0.4
   CameraSide: 0.5
-  CameraDistance: 0.26
+  CameraDistance: 0
   AvoidObstacles:
     Enabled: 0
     CollisionFilter:

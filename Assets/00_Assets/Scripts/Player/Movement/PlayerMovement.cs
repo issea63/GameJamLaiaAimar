@@ -3,8 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class PlayerMovement : Stats
 {
-    public float speed = 8f;
-    public float jumpForce = 4f;
+    public float speed = 3f;
+    public float jumpForce = 2f;
     #region Singleton
     public static PlayerMovement Instance;
     private void Awake()

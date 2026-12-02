@@ -109,7 +109,7 @@ public class EnemyController : MonoBehaviour
         if (Vector3.Distance(
                 transform.position,
                 patrolPoints[patrolIndex].position
-            ) < agent.stoppingDistance)
+            ) <= agent.stoppingDistance)
         {
             patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
         }
