@@ -27,7 +27,7 @@ public class EnemyCombat : MonoBehaviour
     {
         if (enemyCombatStats.cooldown > 0)
         {
-            enemyCombatStats.SetStat(
+            enemyCombatStats.UpdateStat(
                 ref enemyCombatStats.cooldown,
                 -Time.deltaTime
             );
@@ -72,7 +72,7 @@ public class EnemyCombat : MonoBehaviour
         agent.isStopped = true;
 
         playerHealth.TakeDamage(enemyCombatStats.damage);
-        enemyCombatStats.SetStat(ref enemyCombatStats.cooldown, 3f);
+        enemyCombatStats.UpdateStat(ref enemyCombatStats.cooldown, 3f);
 
         if (attackSound != null)
         {

@@ -14,7 +14,7 @@ public class BoostFinalLevelProb : BoostStats
     {
         base.ApplyBoost();
         boostAmount = .2f;
-        SetStat(ref sceneLoadStats.finalLevelProb, boostAmount);
+        UpdateStat(ref sceneLoadStats.finalLevelProb, boostAmount);
         boostAmount = 0;
         BoostCanvas.Instance.UpdateText(3, "<b>Final Level Chance:</b> " + sceneLoadStats.finalLevelProb * 100 + "%");
         gameObject.SetActive(false);

@@ -185,7 +185,7 @@
             "id": "f1ad9677-332e-430b-aefb-e6f8c01b0fdf",
             "actions": [
                 {
-                    "name": "Escape",
+                    "name": "Store",
                     "type": "Button",
                     "id": "d3dcd8ba-b96b-4303-bd19-21ad9d081fe9",
                     "expectedControlType": "",
@@ -199,11 +199,11 @@
                 {
                     "name": "",
                     "id": "415174f8-984b-4aea-bfec-949166eba829",
-                    "path": "<Keyboard>/escape",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Escape",
+                    "action": "Store",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

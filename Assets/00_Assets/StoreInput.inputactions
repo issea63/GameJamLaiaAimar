@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "StoreInput",
+    "maps": [
+        {
+            "name": "Store",
+            "id": "f9076162-2daf-44b6-8559-533e096c96c4",
+            "actions": [
+                {
+                    "name": "StoreActive",
+                    "type": "Button",
+                    "id": "b4ea2724-7540-48af-8361-810b8658c396",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "82f40190-a362-47ed-9a89-d9d7b275269b",
+                    "path": "<Keyboard>/i",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "StoreActive",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

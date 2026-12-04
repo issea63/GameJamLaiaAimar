@@ -24,13 +24,13 @@ public class PlayerCombatStats : Stats
     private void Start()
     {
         ResetStat(ref damage, originalDamage);
-        SetStat(ref cooldown, 0);
+        UpdateStat(ref cooldown, 0);
     }
     private void Update()
     {
         if(cooldown > 0)
         {
-            SetStat(ref cooldown, -Time.deltaTime);
+            UpdateStat(ref cooldown, -Time.deltaTime);
             if(cooldown < 0)
             {
                 ResetStat(ref cooldown, 0);

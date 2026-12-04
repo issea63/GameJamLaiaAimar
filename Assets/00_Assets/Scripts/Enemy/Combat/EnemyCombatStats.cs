@@ -8,9 +8,9 @@ public class EnemyCombatStats : Stats
 
     private void Start()
     {
-        SetStat(ref damage, 0);
-        SetStat(ref cooldown, 0);
-        SetStat(ref attackRange, 0);
+        UpdateStat(ref damage, 0);
+        UpdateStat(ref cooldown, 0);
+        UpdateStat(ref attackRange, 0);
     }
     private void OnDrawGizmos()
     {
