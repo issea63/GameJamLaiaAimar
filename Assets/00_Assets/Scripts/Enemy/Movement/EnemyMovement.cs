@@ -7,7 +7,7 @@ public class EnemyMovement : Stats
 
     private void Start()
     {
-        SetStat(ref speed, 0);
-        SetStat(ref jumpForce, 0);
+        UpdateStat(ref speed, 0);
+        UpdateStat(ref jumpForce, 0);
     }
 }

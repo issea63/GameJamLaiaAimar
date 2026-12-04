@@ -242,7 +242,6 @@ GameObject:
   - component: {fileID: 6046612352076527412}
   - component: {fileID: 74052514045313402}
   - component: {fileID: 2170592199164416506}
-  - component: {fileID: 7953806297632565896}
   - component: {fileID: 2570768036423717990}
   - component: {fileID: 8660566630645777875}
   - component: {fileID: 6885867501789997661}
@@ -519,21 +518,6 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &7953806297632565896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1361744010752938244}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0531099941273c44b99a332c94f58f26, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 100
-  currentHealth: 0
-  hitSound: {fileID: 8186947356989620649}
 --- !u!114 &2570768036423717990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -547,6 +531,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
   healthBarFill: {fileID: 0}
+  playerCombatStats: {fileID: 0}
 --- !u!114 &8660566630645777875
 MonoBehaviour:
   m_ObjectHideFlags: 0

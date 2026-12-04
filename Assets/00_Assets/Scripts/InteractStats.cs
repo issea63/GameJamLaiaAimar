@@ -6,6 +6,6 @@ public class InteractStats : Stats
     public float interactDistance;
     private void Start()
     {
-        SetStat(ref interactDistance, 0);
+        UpdateStat(ref interactDistance, 0);
     }
 }

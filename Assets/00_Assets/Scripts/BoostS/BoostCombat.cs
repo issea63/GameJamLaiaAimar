@@ -18,7 +18,7 @@ public class BoostCombat : BoostStats
             return;
         }
         boostAmount = 4;
-        playerCombat.SetStat(ref playerCombat.damage, boostAmount);
+        playerCombat.UpdateStat(ref playerCombat.damage, boostAmount);
         boostAmount = 0;
         BoostCanvas.Instance.UpdateText(0, "<b>Damage:</b> " + playerCombat.damage);
         gameObject.SetActive(false);

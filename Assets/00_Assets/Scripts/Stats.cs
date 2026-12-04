@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Stats : MonoBehaviour
 {
-    public virtual void SetStat(ref float stat, float amount)
+    public virtual void UpdateStat(ref float stat, float amount)
     {
         stat += amount;
     }

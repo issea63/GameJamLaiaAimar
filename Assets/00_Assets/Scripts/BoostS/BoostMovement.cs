@@ -39,14 +39,14 @@ public class BoostMovement : BoostStats
         if (randomBoost > 0)
         {
             boostAmount = 3;
-            playerMovement.SetStat(ref playerMovement.speed, boostAmount);
+            playerMovement.UpdateStat(ref playerMovement.speed, boostAmount);
             boostAmount = 0;
             BoostCanvas.Instance.UpdateText(1, "<b>Speed:</b> " + playerMovement.speed);
         }
         else
         {
             boostAmount = 2;
-            playerMovement.SetStat(ref playerMovement.jumpForce, boostAmount);
+            playerMovement.UpdateStat(ref playerMovement.jumpForce, boostAmount);
             boostAmount = 0;
             BoostCanvas.Instance.UpdateText(2, "<b>Jump Force:</b> " + playerMovement.jumpForce);
         }

@@ -15,12 +15,12 @@ public class EnemyHealth : Stats
     {
         animator = GetComponentInChildren<Animator>();
         healthUI = GetComponent<EnemyHealthUI>();
-        SetStat(ref currentHealth, maxHealth);
+        UpdateStat(ref currentHealth, maxHealth);
         healthUI.UpdateHealthBar(currentHealth, maxHealth);
     }
     public void TakeDamage(float damage)
     {
-        SetStat(ref currentHealth, -damage);
+        UpdateStat(ref currentHealth, -damage);
         healthUI.UpdateHealthBar(currentHealth, maxHealth);
         enemyHitSound.Play();
         EnemyHitGlow hitGlow = GetComponent<EnemyHitGlow>();
@@ -46,6 +46,7 @@ public class EnemyHealth : Stats
             Debug.LogWarning("Animator not assigned in EnemyHealth.");
         }
         yield return new WaitForSeconds(1f);
+        PointsSystem.Instance.AddPoints(10);
         Destroy(gameObject);
     }
 }
