@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00_Assets/Scenes/NivelEtsaiak.unity
     guid: d1a0ca480bddeba42ae2c8d37f4934a2
-  - enabled: 1
+  - enabled: 0
     path: Assets/00_Assets/Scenes/NivelPlataformas.unity
     guid: b6512d47b5416ce47a9678edac41d40d
   - enabled: 1

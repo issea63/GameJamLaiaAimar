@@ -10,6 +10,13 @@ public class BoostFinalLevelProb : BoostStats
         sceneLoadStats = SceneLoadStats.Instance;
         textSet = ("Final Level Prob. + " + boostAmount*100 + "%");
     }
+    private void Update()
+    {
+        if (sceneLoadStats == null)
+        {
+            sceneLoadStats = SceneLoadStats.Instance;
+        }
+    }
     public override void ApplyBoost()
     {
         base.ApplyBoost();
