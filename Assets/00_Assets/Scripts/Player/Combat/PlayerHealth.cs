@@ -73,7 +73,7 @@ public class PlayerHealth : Stats
     {
         if(healthUI == null)
         {
-            healthUI = GetComponent<PlayerHealthUI>();
+            healthUI = FindAnyObjectByType<PlayerHealthUI>();
         }
         Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
         if (SceneManager.GetActiveScene().name == "MainMenu")

@@ -500,6 +500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e8c15f5a2deb814e896d7cb40bbf440, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombat
+  playerHealth: {fileID: 0}
   attackSound: {fileID: 7648185173808700953}
   attackAnimationDuration: 1
 --- !u!114 &6762160664620418110
@@ -541,7 +542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatStats
   damage: 10
   cooldown: 1.8
-  attackRange: 0.48
+  attackRange: 0.7
 --- !u!195 &6582090264468162393
 NavMeshAgent:
   m_ObjectHideFlags: 0

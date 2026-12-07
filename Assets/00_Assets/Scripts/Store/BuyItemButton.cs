@@ -30,7 +30,6 @@ public class BuyItemButton : MonoBehaviour
             Debug.Log("Item purchased!");
             isPurchased = true;
             itemCost = Mathf.RoundToInt(itemCost * itemCostMultiplier);
-            boostAmount *= boostAmountMultiplier;
             costText.text = ("<b>Cost: </b>" + itemCost);
         }
         else

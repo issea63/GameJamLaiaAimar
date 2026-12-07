@@ -9,6 +9,7 @@ public class EnemyCombat : MonoBehaviour
     private NavMeshAgent agent;
     private Animator animator;
 
+    public PlayerHealth playerHealth;
     public AudioSource attackSound;
 
     [SerializeField] private float attackAnimationDuration = 1f;
@@ -25,6 +26,7 @@ public class EnemyCombat : MonoBehaviour
 
     private void Update()
     {
+        if (playerHealth == null) playerHealth = PlayerHealth.Instance;
         if (enemyCombatStats.cooldown > 0)
         {
             enemyCombatStats.UpdateStat(
@@ -58,8 +60,7 @@ public class EnemyCombat : MonoBehaviour
             return;
         }
 
-        PlayerHealth playerHealth =
-            hits[0].GetComponentInParent<PlayerHealth>();
+        playerHealth = PlayerHealth.Instance;
 
         if (playerHealth == null)
         {
@@ -69,10 +70,9 @@ public class EnemyCombat : MonoBehaviour
         enemyController.isAttacking = true;
         enemyController.StopWalkSound();
 
-        agent.isStopped = true;
-
         playerHealth.TakeDamage(enemyCombatStats.damage);
         enemyCombatStats.UpdateStat(ref enemyCombatStats.cooldown, 3f);
+        agent.isStopped = true;
 
         if (attackSound != null)
         {

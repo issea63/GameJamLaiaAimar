@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4035806280375272507
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1459222157466588892}
+  - component: {fileID: 1454430893361195}
+  - component: {fileID: 107170275869069833}
+  m_Layer: 0
+  m_Name: DungeonCreator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1459222157466588892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4035806280375272507}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 31.28451, y: 0, z: 7.79231}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1454430893361195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4035806280375272507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de1430ca583a5134b92827951430d955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonCreator
+  dungeonWidth: 50
+  dungeonLength: 50
+  roomWidthMin: 10
+  roomLengthMin: 10
+  maxIterations: 50
+  corridorWidth: 2
+  enemyPrefabs:
+  - {fileID: 2574224275642452221, guid: 9e9c351294a56974aa53558b53b52e3d, type: 3}
+  numberOfEnemies: 5
+  enemiesPerLevel: 2
+  enemiesMargin: 2
+  patrolPointsPerEnemy: 3
+  patrolPointsMinDistance: 3
+  navMeshSurface: {fileID: 107170275869069833}
+  floorMaterial: {fileID: 2100000, guid: 5efc57679af194844b16470109383c34, type: 2}
+  ceilingMaterial: {fileID: 2100000, guid: 5efc57679af194844b16470109383c34, type: 2}
+  ceilingHeight: 0.8
+  roomBottomCornerModifier: 0.1
+  roomTopCornerMidifier: 0.9
+  roomOffset: 1
+  wallPrefab: {fileID: 3903885144630814581, guid: 805a689615d4bb6429ae2def94853adf, type: 3}
+  wallScale: 0.33333
+  columnPrefab: {fileID: 1239559122301873452, guid: 55912fe06bed747468beb96c10ed4612, type: 3}
+  bottomLeftColumnOffset: {x: 0.05, y: 0.05}
+  bottomRightColumnOffset: {x: 0.05, y: 0.05}
+  topLeftColumnOffset: {x: 0.05, y: 0}
+  topRightColumnOffset: {x: 0.05, y: 0}
+  ascensorInicial: {fileID: 6057505325807836606, guid: 80d3bfddc93c9b3468867cd8b9436d01, type: 3}
+  ascensorSalida: {fileID: 5968824818981017322, guid: a6a93860cd761fe4a8a24461598cd052, type: 3}
+  props:
+  - {fileID: 5684626930764517639, guid: a985815cd9524b147b789732acb90f83, type: 3}
+  numberOfProps: 10
+  propsMargin: 1
+--- !u!114 &107170275869069833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4035806280375272507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 0}
+  m_BuildHeightMesh: 0

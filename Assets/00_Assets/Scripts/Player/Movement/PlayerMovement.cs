@@ -40,7 +40,7 @@ public class PlayerMovement : Stats
         Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
         if(SceneManager.GetActiveScene().name == "MainMenu")
         {
-            ResetStat(ref speed, 8);
+            ResetStat(ref speed, 4);
             ResetStat(ref jumpForce, 4f);
             BoostCanvas.Instance.UpdateText(1, "Speed: " + speed);
         }

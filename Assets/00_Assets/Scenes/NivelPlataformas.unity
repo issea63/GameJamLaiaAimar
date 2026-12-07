@@ -19515,37 +19515,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1824607966
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1824607967}
-  m_Layer: 0
-  m_Name: Interactable
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1824607967
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1824607966}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.568, y: 0.77, z: -6.64}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1842592773
 GameObject:
   m_ObjectHideFlags: 0
@@ -23901,7 +23870,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5019273602884094909, guid: a985815cd9524b147b789732acb90f83, type: 3}
       propertyPath: m_LocalScale.x
-      value: 6.2000003
+      value: 6.200001
       objectReference: {fileID: 0}
     - target: {fileID: 5019273602884094909, guid: a985815cd9524b147b789732acb90f83, type: 3}
       propertyPath: m_LocalScale.y
@@ -23913,15 +23882,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5019273602884094909, guid: a985815cd9524b147b789732acb90f83, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.568
+      value: 313.61
       objectReference: {fileID: 0}
     - target: {fileID: 5019273602884094909, guid: a985815cd9524b147b789732acb90f83, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.7699999
+      value: 181.67
       objectReference: {fileID: 0}
     - target: {fileID: 5019273602884094909, guid: a985815cd9524b147b789732acb90f83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.64
+      value: -11.95
       objectReference: {fileID: 0}
     - target: {fileID: 5019273602884094909, guid: a985815cd9524b147b789732acb90f83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -23973,6 +23942,5 @@ SceneRoots:
   - {fileID: 146826567}
   - {fileID: 1931036494}
   - {fileID: 430861734}
-  - {fileID: 1824607967}
   - {fileID: 8284665393786176117}
   - {fileID: 1722349453}

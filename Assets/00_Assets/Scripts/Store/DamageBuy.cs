@@ -12,6 +12,8 @@ public class DamageBuy : BuyItemButton
             isPurchased = false;
             boostText.text = ("<b>Damage + </b>" + boostAmount.ToString("F2"));
             BoostCanvas.Instance.UpdateText(0, "<b>Damage:</b> " + player.damage);
+            boostAmount *= boostAmountMultiplier;
+            UpdateBoostText();
         }
     }
     public override void UpdateBoostText()

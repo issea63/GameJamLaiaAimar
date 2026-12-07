@@ -14,11 +14,14 @@ public class MaxHealthBuy : BuyItemButton
             isPurchased = false;
             boostText.text = ("<b>Max Health + </b>" + boostAmount.ToString("F2"));
             BoostCanvas.Instance.UpdateText(2, "<b>Max Health: </b> " + health.maxHealth);
+            boostAmount *= boostAmountMultiplier;
+            UpdateBoostText();
         }
     }
     public override void UpdateBoostText()
     {
         health = PlayerHealth.Instance;
+        BoostCanvas.Instance.UpdateText(2, "<b>Max Health: </b> " + health.maxHealth);
         boostText.text = ("<b>Max Health + </b>" + boostAmount.ToString("F2"));
     }
 }

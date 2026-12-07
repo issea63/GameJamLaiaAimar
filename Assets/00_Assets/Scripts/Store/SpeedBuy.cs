@@ -12,6 +12,8 @@ public class SpeedBuy : BuyItemButton
             isPurchased = false;
             boostText.text = ("<b>Speed + </b>" + boostAmount.ToString("F2"));
             BoostCanvas.Instance.UpdateText(1, "<b>Speed:</b> " + player.speed);
+            boostAmount *= boostAmountMultiplier;
+            UpdateBoostText();
         }
     }
     public override void UpdateBoostText()

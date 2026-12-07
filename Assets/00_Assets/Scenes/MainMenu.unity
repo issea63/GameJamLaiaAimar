@@ -2110,7 +2110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5027957570839980764, guid: e9be2c52ce61ac84295603a7cc9e279b, type: 3}
       propertyPath: m_margin.z
-      value: 0.0028076172
+      value: -214.10312
       objectReference: {fileID: 0}
     - target: {fileID: 5027957570839980764, guid: e9be2c52ce61ac84295603a7cc9e279b, type: 3}
       propertyPath: m_fontStyle

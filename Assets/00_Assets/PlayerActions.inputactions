@@ -65,6 +65,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "StoreShow",
+                    "type": "Button",
+                    "id": "98f3e120-f70d-4433-8166-985eb23cc74f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -177,33 +187,15 @@
                     "action": "Menu",
                     "isComposite": false,
                     "isPartOfComposite": false
-                }
-            ]
-        },
-        {
-            "name": "Menu",
-            "id": "f1ad9677-332e-430b-aefb-e6f8c01b0fdf",
-            "actions": [
-                {
-                    "name": "Store",
-                    "type": "Button",
-                    "id": "d3dcd8ba-b96b-4303-bd19-21ad9d081fe9",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                }
-            ],
-            "bindings": [
+                },
                 {
                     "name": "",
-                    "id": "415174f8-984b-4aea-bfec-949166eba829",
+                    "id": "114a51af-d77d-4ff8-869c-508d9a3fb4e1",
                     "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Store",
+                    "action": "StoreShow",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
