@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PointsSystem : MonoBehaviour
 {
@@ -45,7 +46,26 @@ public class PointsSystem : MonoBehaviour
     }
     public void ResetPoints()
     {
-        points = 0;
+        points = 10;
         pointAmount.text = ("<b>Points: </b>" + points);
+    }
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
+        if (SceneManager.GetActiveScene().name == "MainMenu")
+        {
+            points = 10;
+            pointAmount.text = ("<b>Points: </b>" + points);
+        }
     }
 }

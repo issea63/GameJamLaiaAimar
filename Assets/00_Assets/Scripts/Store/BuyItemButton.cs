@@ -7,7 +7,6 @@ using UnityEngine.SceneManagement;
 public class BuyItemButton : MonoBehaviour
 {
     public float boostAmount = 1f;
-    public float originalBoostAmount = 1f;
     public float boostAmountMultiplier = 1.3f;
     public int itemCost = 10;
     public float itemCostMultiplier = 1.3f;
@@ -35,25 +34,6 @@ public class BuyItemButton : MonoBehaviour
         else
         {
             Debug.Log("Not enough points to buy this item.");
-        }
-    }
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-    }
-
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
-        if (SceneManager.GetActiveScene().name == "MainMenu")
-        {
-            boostAmount = originalBoostAmount;
-            PointsSystem.Instance.ResetPoints();
         }
     }
     public virtual void UpdateBoostText()

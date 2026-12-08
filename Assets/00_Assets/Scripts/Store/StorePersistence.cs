@@ -19,7 +19,7 @@ public class StorePersistence : MonoBehaviour
     #endregion
     private void Start()
     {
-        gameObject.SetActive(false);
+        gameObject.GetComponent<Canvas>().enabled = false;
     }
     private void OnEnable()
     {
@@ -36,8 +36,8 @@ public class StorePersistence : MonoBehaviour
         Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
-            gameObject.SetActive(false);
+            gameObject.GetComponent<Canvas>().enabled = false;
         }
-        gameObject.SetActive(false);
+        gameObject.GetComponent<Canvas>().enabled = false;
     }
 }

@@ -23,13 +23,13 @@ public class BoostCanvas : MonoBehaviour
     }
     private void Start()
     {
-        foreach (var text in statsTexts) text.enabled = false;
+        foreach (var text in statsTexts) text.gameObject.SetActive(false);
     }
     public void TurnOnTexts()
     {
         foreach (var text in statsTexts)
         {
-            text.enabled = true;
+            text.gameObject.SetActive(true);
         }
     }
 
@@ -37,7 +37,7 @@ public class BoostCanvas : MonoBehaviour
     {
         foreach (var text in statsTexts)
         {
-            text.enabled = true;
+            text.gameObject.SetActive(true);
         }
         if (statsTexts == null || index < 0 || index >= statsTexts.Length)
         {
@@ -46,6 +46,13 @@ public class BoostCanvas : MonoBehaviour
         }
 
         statsTexts[index].text = textStat;
+        if (SceneManager.GetActiveScene().name == "MainMenu")
+        {
+            foreach (var text in statsTexts)
+            {
+                text.gameObject.SetActive(false);
+            }
+        }
     }
     private void OnEnable()
     {
@@ -61,14 +68,14 @@ public class BoostCanvas : MonoBehaviour
     {
         foreach (var text in statsTexts)
         {
-            text.enabled = true;
+            text.gameObject.SetActive(true);
         }
         Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
             foreach(var text in statsTexts)
             {
-                text.enabled = false;
+                text.gameObject.SetActive(false);
             }
         }
     }

@@ -23,12 +23,13 @@ public class PlayerHealth : Stats
     public float originalCurrentHealth = 100f;
     [SerializeField]
     float currentHealth;
-    PlayerHealthUI healthUI;
+    public PlayerHealthUI healthUI;
 
     public AudioSource hitSound;
 
     private void Start()
     {
+        GetComponentInChildren<Canvas>().enabled = false;
         healthUI = GetComponent<PlayerHealthUI>();
         UpdateStat(ref currentHealth, maxHealth);
         healthUI.UpdateHealthBar(currentHealth, maxHealth);
@@ -55,6 +56,10 @@ public class PlayerHealth : Stats
             healthUI.UpdateHealthBar(currentHealth, maxHealth);
         }
     }
+    private void Update()
+    {
+        if (healthUI == null) GetComponent<PlayerHealthUI>();
+    }
     public void Die()
     {
         SceneManager.LoadScene("Lose");
@@ -71,13 +76,16 @@ public class PlayerHealth : Stats
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if(healthUI == null)
+        healthUI.UpdateHealthBar(currentHealth, maxHealth);
+        GetComponentInChildren<Canvas>().enabled = true;
+        if (healthUI == null)
         {
-            healthUI = FindAnyObjectByType<PlayerHealthUI>();
+            GetComponent<PlayerHealthUI>();
         }
         Debug.Log($"Loaded scene: {scene.name} (mode: {mode})");
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
+            GetComponentInChildren<Canvas>().enabled = false;
             ResetStat(ref maxHealth, originalMaxHealth);
             ResetStat(ref currentHealth, originalCurrentHealth);
         }

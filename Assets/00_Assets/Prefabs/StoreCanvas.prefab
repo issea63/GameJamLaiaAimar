@@ -580,7 +580,7 @@ MonoBehaviour:
   isPurchased: 0
   costText: {fileID: 3731309330970319780}
   boostText: {fileID: 9060561475528903209}
-  system: {fileID: 0}
+  system: {fileID: 4347984306357545541}
 --- !u!1 &4150513287550151324
 GameObject:
   m_ObjectHideFlags: 0
@@ -855,8 +855,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DamageBuy, Assembly-CSharp
+      - m_Target: {fileID: 5867343190025819960}
+        m_TargetAssemblyTypeName: MaxHealthBuy, Assembly-CSharp
         m_MethodName: BuyItem
         m_Mode: 1
         m_Arguments:
@@ -1327,7 +1327,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000061035156, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -0.00012207031, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3723351960961263459
@@ -1816,7 +1816,7 @@ MonoBehaviour:
   isPurchased: 0
   costText: {fileID: 416537548244581756}
   boostText: {fileID: 7601521135327123659}
-  system: {fileID: 0}
+  system: {fileID: 4347984306357545541}
 --- !u!1 &9062533698147648260
 GameObject:
   m_ObjectHideFlags: 0

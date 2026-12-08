@@ -32,7 +32,7 @@ public class EnemyHealth : Stats
     }
     private void Die()
     {
-        Destroy(gameObject);
+        StartCoroutine(DieRoutine());
     }
     public IEnumerator DieRoutine()
     {

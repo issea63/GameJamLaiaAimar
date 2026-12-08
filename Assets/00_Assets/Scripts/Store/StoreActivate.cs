@@ -1,14 +1,15 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class StoreActivate : MonoBehaviour
 {
-    public GameObject storeObj;
+    public Canvas storeObj;
     private void Start()
     {
-        storeObj = StorePersistence.Instance.gameObject;
-        storeObj.SetActive(false);
+        storeObj = StorePersistence.Instance.gameObject.GetComponent<Canvas>();
+        storeObj.enabled = false;
     }
     public void ActivateStore()
     {
@@ -16,15 +17,15 @@ public class StoreActivate : MonoBehaviour
         {
             return;
         }
-        if (storeObj.activeSelf == true)
+        if (storeObj.enabled == true)
         {
-            storeObj.SetActive(false);
+            storeObj.enabled = false;
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.Locked;
         }
         else
         {
-            storeObj.SetActive(true);
+            storeObj.enabled = true;
             Time.timeScale = 0f;
             Cursor.lockState = CursorLockMode.None;
         }
