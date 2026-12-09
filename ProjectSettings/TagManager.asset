@@ -11,6 +11,7 @@ TagManager:
   - Enemy
   - Boost
   - MenuUI
+  - Activator
   layers:
   - Default
   - TransparentFX
@@ -47,6 +48,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Arrows
+    uniqueID: 4006816429
     locked: 0
   m_RenderingLayers:
   - Default
