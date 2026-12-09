@@ -7,6 +7,7 @@ public class BeatScroller : MonoBehaviour
 
     public bool hasStarted;
 
+
     private void Start()
     {
         beatTempo = beatTempo / 60f;

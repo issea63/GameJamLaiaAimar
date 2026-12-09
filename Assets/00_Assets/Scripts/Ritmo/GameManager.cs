@@ -35,7 +35,8 @@ public class GameManager : MonoBehaviour
     public Text percentHitText;
 
     public Text rankText;
-
+    public bool almostEnd;
+    public bool endReached;
     public Text finalScoreText;
 
     public Text highScoreText;
@@ -45,10 +46,14 @@ public class GameManager : MonoBehaviour
     public GameObject resultsScreen;
     private void Start()
     {
+        endReached = false;
         instance = this;
         scoreText.text = "Score: 0";
         currentMultiplier = 1;
         totalNotes = FindObjectsByType<NoteObject>().Length;
+        theBS.hasStarted = true;
+        startPlaying = true;
+        theMusic.Play();
     }
     private void Update()
     {
@@ -65,6 +70,7 @@ public class GameManager : MonoBehaviour
         {
             if (!theMusic.isPlaying && !resultsScreen.activeInHierarchy)
             {
+                endReached = true;
                 Results();
             }
         }

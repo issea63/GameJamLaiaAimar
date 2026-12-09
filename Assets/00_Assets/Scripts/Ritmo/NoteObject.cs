@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -34,6 +35,7 @@ public class NoteObject : MonoBehaviour
                 }
             }
         }
+        if (GameManager.instance.endReached) Destroy(gameObject);
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -51,6 +53,7 @@ public class NoteObject : MonoBehaviour
                 canBePressed = false;
                 GameManager.instance.NoteMissed();
                 Instantiate(missEffect, transform.position, missEffect.transform.rotation);
+                Destroy(gameObject, 2f);
             }
         }
     }
