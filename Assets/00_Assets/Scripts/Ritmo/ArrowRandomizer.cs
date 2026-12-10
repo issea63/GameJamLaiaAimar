@@ -9,22 +9,35 @@ public class ArrowRandomizer : MonoBehaviour
     public UpArrowSpawner upArrowSpawner;
     public DownArrowSpawner downArrowSpawner;
     public BeatScroller beatScroller;
+    public int maxNoteCount = 100;
+    public int currentNoteCount = 0;
+    [SerializeField]GameManager gameManager;
     [SerializeField] private float delay = 1f;
     private void Awake()
     {
         delay = 60 / beatScroller.beatTempo;
+        maxNoteCount = Mathf.RoundToInt((gameManager.theMusic2.clip.length -3f) / delay);
+        gameManager.totalNotes = maxNoteCount;
+        currentNoteCount = 0;
     }
     private IEnumerator Start()
     {
-        while (!stop)
+        while(!stop)
         {
-            yield return new WaitForSeconds(delay);
-            RandomizeArrow();
+            if(gameManager.hasStarted)
+            {
+                yield return new WaitForSeconds(delay);
+                RandomizeArrow();
+            }
         }
     }
 
     public void RandomizeArrow()
     {
+        currentNoteCount++;
+        if (currentNoteCount >= maxNoteCount)
+            stop = true;
+
         int randomArrow = Random.Range(0, 4);
 
         switch (randomArrow)

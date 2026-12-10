@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,7 +7,8 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public AudioSource theMusic;
+    public AudioSource theMusic2;
+    public AudioSource theMusic1;
 
     public bool startPlaying;
 
@@ -33,6 +35,7 @@ public class GameManager : MonoBehaviour
     public Text missedHitsText;
 
     public Text percentHitText;
+    public bool hasStarted;
 
     public Text rankText;
     public bool almostEnd;
@@ -46,14 +49,28 @@ public class GameManager : MonoBehaviour
     public GameObject resultsScreen;
     private void Start()
     {
+        hasStarted = false;
         endReached = false;
         instance = this;
         scoreText.text = "Score: 0";
-        currentMultiplier = 1;
-        totalNotes = FindObjectsByType<NoteObject>().Length;
+        theMusic1.Play();
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            hasStarted = true;
+            startPlaying = true;
+            theBS.hasStarted = true;
+            theMusic1.Stop();
+            theMusic2.Play();
+        }
+    }
+    public IEnumerator startRoutine()
+    {
+        theMusic1.Play();
+        yield return new WaitForSeconds(theMusic1.clip.length);
+        hasStarted = true;
+        theMusic2.Play();
         theBS.hasStarted = true;
         startPlaying = true;
-        theMusic.Play();
     }
     private void Update()
     {
@@ -63,12 +80,12 @@ public class GameManager : MonoBehaviour
             {
                 startPlaying = true;
                 theBS.hasStarted = true;
-                theMusic.Play();
+                theMusic2.Play();
             }
         }
         else
         {
-            if (!theMusic.isPlaying && !resultsScreen.activeInHierarchy)
+            if (!theMusic2.isPlaying && !resultsScreen.activeInHierarchy)
             {
                 endReached = true;
                 Results();
@@ -122,7 +139,7 @@ public class GameManager : MonoBehaviour
     public void Results()
     {
         resultsScreen.SetActive(true);
-        theMusic.Stop();
+        theMusic2.Stop();
         float totalHit = normalHits + goodHits + perfectHits;
         float percentHit = (totalHit / totalNotes) * 100f;
         normalHitsText.text =  normalHits.ToString();

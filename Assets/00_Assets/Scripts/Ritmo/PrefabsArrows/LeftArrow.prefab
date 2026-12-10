@@ -108,7 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NoteObject
   canBePressed: 0
-  keyToPress: 61
+  keyToPress: 17
   hitEffect: {fileID: 4852153372692454477, guid: cb20688b6d6b62443a63411f28355e06, type: 3}
   goodEffect: {fileID: 366397013230046396, guid: 3b05f32e08577c546993e53ed450185e, type: 3}
   perfectEffect: {fileID: 6871296182769927660, guid: effe836f9f240e44baecfe698f590a4e, type: 3}

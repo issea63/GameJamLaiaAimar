@@ -48,7 +48,7 @@ public class NoteObject : MonoBehaviour
     {
         if (gameObject.activeSelf)
         {
-            if (other.tag == "activator")
+            if (other.CompareTag("Activator"))
             {
                 canBePressed = false;
                 GameManager.instance.NoteMissed();
